@@ -1,5 +1,7 @@
 # MetaNotes
 
+**v1.0 · Internal Release**
+
 MetaNotes is a macOS app for validating camera metadata and exporting a CSV Shot Log.
 
 The current runtime is intentionally CSV-native. It reads source metadata, validates raw
@@ -30,6 +32,8 @@ Packaging/internal-release.sh
 The package is created in MetaNotesApp/dist/ and is intentionally ignored by Git.
 The current distribution workflow uses an ad-hoc signature for trusted internal use.
 It does not use Developer ID signing, notarization, or public distribution credentials.
+
+Product website: https://lowfrequence.github.io/Metanotes/
 
 ## Repository boundaries
 

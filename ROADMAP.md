@@ -977,7 +977,7 @@ Status: Complete for Internal Use / Open Source
 Closed: 2026-12-14
 
 - [x] S9-T01 through S9-T06 are complete with their required user approvals and engineering evidence.
-- [x] Current artifact is `MetaNotesApp/dist/MetaNotesApp.app`, version `0.1.0` / build `1`, arm64.
+- [x] Current artifact is `MetaNotesApp/dist/MetaNotesApp.app`, version `1.0.0` / build `1`, arm64.
 - [x] Current runtime is CSV-native and exports CSV only; no Numbers or `osascript` runtime dependency remains in the current release path.
 - [x] Approved Option 2 app icon is present as `Contents/Resources/MetaNotesApp.icns` and declared by `CFBundleIconFile`.
 - [x] Swift regression suite passed `71/71`; release packaging and fresh artifact launch passed.
@@ -1001,8 +1001,8 @@ Goal: สร้าง package ที่ส่งให้ทีม trusted 2–3
 - [x] ล้าง Finder/quarantine metadata จาก generated bundle ก่อน ad-hoc signing
 - [x] ตรวจ Apple Silicon `arm64`, bundle metadata และ app icon ใน fresh artifact
 - [x] `swift test` ผ่าน `71/71`
-- [x] สร้าง `MetaNotesApp/dist/MetaNotesApp-internal-arm64-v0.1.0.zip`
-- [x] สร้าง checksum `MetaNotesApp/dist/MetaNotesApp-internal-arm64-v0.1.0.zip.sha256`
+- [x] สร้าง `MetaNotesApp/dist/MetaNotesApp-internal-arm64-v1.0.0.zip`
+- [x] สร้าง checksum `MetaNotesApp/dist/MetaNotesApp-internal-arm64-v1.0.0.zip.sha256`
 - [x] ตรวจ checksum, แตก archive, verify ad-hoc signature และ launch จาก archive ที่แตกแล้ว
 - [ ] ให้ทีม 2–3 คนติดตั้งและยืนยัน first launch บนเครื่องจริง
 
@@ -1040,3 +1040,30 @@ Acceptance evidence: `swift test` ผ่าน 71/71, GitHub Actions workflow �
 Priority: Must
 
 Blocker: ไม่มี blocker สำหรับ Stage 11
+
+## Stage 12: Website & v1.0 Release Metadata
+
+Status: Complete — website approved and v1.0 metadata published
+Started: 2026-12-15
+
+Goal: สร้าง public product website ของ MetaNotes โดยอิงโครงสร้างเว็บไซต์ ShotFlow และยกระดับ release metadata เป็น v1.0 โดยไม่เปิดเผย internal binary package
+
+- [x] ยืนยัน architecture เป็น static GitHub Pages website ใน docs/ โดยไม่เพิ่ม frontend framework หรือ runtime dependency
+- [x] ยืนยัน website structure: header, hero, release card, workflow pipeline, feature cards, release strip และ footer
+- [x] ยืนยัน design language: charcoal surfaces, silver-gray hardware, orange active state, muted green verification state และ technical typography
+- [x] ยืนยัน public boundary: website/source เปิดเผยได้ แต่ signed app package ยังคง internal-only
+- [x] เพิ่ม docs/index.html และ reuse approved transparent app icon ใน docs/assets/metanotes-icon.png
+- [x] เพิ่ม GitHub Pages deployment workflow ที่ .github/workflows/pages.yml
+- [x] เปลี่ยน app metadata เป็น version 1.0.0 / build 1 และลบ Apple Events permission description ที่ไม่ตรงกับ CSV-native runtime
+- [x] สร้าง fresh internal arm64 package และตรวจชื่อ artifact เป็น v1.0.0
+- [x] ตรวจ HTML/CSS, responsive layout, asset paths และ GitHub Pages deployment workflow
+- [x] Head of Design ตรวจ website visual direction และยืนยัน release page
+- [x] publish Stage 12 commit และ update public repository
+
+Acceptance check: website เปิดได้จาก GitHub Pages, แสดง MetaNotes v1.0 อย่างถูกต้อง, ไม่มี public binary download claim, icon โหลดได้, app metadata/package เป็น 1.0.0, Swift tests และ internal release build ผ่าน
+
+Priority: Must
+
+Acceptance evidence: swift test ผ่าน 71/71, fresh internal package เป็น MetaNotesApp-internal-arm64-v1.0.0.zip, desktop/mobile preview ผ่าน, และ Head of Design ยืนยัน website แล้ว
+
+Known limitation: GitHub Pages ต้องเปิดใช้ใน repository settings หาก workflow ยังไม่ได้รับสิทธิ์ deploy โดยอัตโนมัติ

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="MetaNotes turns camera metadata into a verified CSV Shot Log.">
+  <title>MetaNotes — Verified metadata to Shot Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090909;
+      --surface: #121212;
+      --surface-hi: #181818;
+      --surface-hi2: #202020;
+      --border: #2b2b2b;
+      --border-dim: #202020;
+      --text: #f1ede8;
+      --text-mid: #8b8884;
+      --text-dim: #555250;
+      --text-faint: #353331;
+      --silver: #c5c7c8;
+      --orange: #d8874b;
+      --orange-hi: #efa267;
+      --green: #91aa92;
+      --max-width: 1040px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max-width), calc(100% - 48px)); margin: 0 auto; }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0 18px;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 30px; height: 30px; object-fit: contain; }
+    .wordmark {
+      font-family: Anton, Impact, sans-serif;
+      font-size: 25px;
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+    .header-meta,
+    .eyebrow,
+    .mono,
+    .release-label,
+    .footer {
+      font-family: "JetBrains Mono", Menlo, monospace;
+    }
+    .header-meta {
+      color: var(--text-dim);
+      font-size: 11px;
+      letter-spacing: .07em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+      gap: 72px;
+      align-items: center;
+      padding: 92px 0 84px;
+    }
+    .eyebrow {
+      color: var(--orange);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 700px;
+      margin: 18px 0 20px;
+      font-family: Anton, Impact, sans-serif;
+      font-size: clamp(54px, 8vw, 92px);
+      font-weight: 400;
+      letter-spacing: .01em;
+      line-height: .97;
+    }
+    .hero-copy {
+      max-width: 590px;
+      color: var(--text-mid);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 17px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-hi);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .button:hover { border-color: #555; background: var(--surface-hi2); }
+    .button.primary { border-color: var(--orange); background: var(--orange); color: #17110c; }
+    .button.primary:hover { border-color: var(--orange-hi); background: var(--orange-hi); }
+    .button svg { width: 15px; height: 15px; }
+    .system-line {
+      margin-top: 18px;
+      color: var(--text-faint);
+      font: 11px "JetBrains Mono", Menlo, monospace;
+      letter-spacing: .04em;
+    }
+
+    .release-card {
+      position: relative;
+      min-height: 360px;
+      padding: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 25% 18%, rgba(216, 135, 75, .16), transparent 32%),
+        linear-gradient(145deg, #1b1b1b, #101010 62%);
+    }
+    .release-card::after {
+      position: absolute;
+      right: -90px;
+      bottom: -100px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(197, 199, 200, .12);
+      border-radius: 50%;
+      content: "";
+    }
+    .release-card img { width: 88px; height: 88px; object-fit: contain; }
+    .release-version {
+      margin-top: 52px;
+      font-family: Anton, Impact, sans-serif;
+      font-size: 76px;
+      line-height: .9;
+      letter-spacing: .02em;
+    }
+    .release-label {
+      margin-top: 11px;
+      color: var(--silver);
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+    .release-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 34px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+      color: var(--text-mid);
+      font-size: 11px;
+    }
+    .release-details strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+      font: 11px "JetBrains Mono", Menlo, monospace;
+    }
+    .release-status { color: var(--green); }
+
+    .section { padding: 24px 0 76px; }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-dim);
+      padding-bottom: 12px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .section-title span { color: var(--text-dim); font-size: 11px; }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      border: 1px solid var(--border);
+      background: var(--border);
+    }
+    .pipeline-step {
+      min-height: 140px;
+      padding: 18px;
+      background: var(--surface);
+    }
+    .pipeline-step:not(:last-child)::after {
+      display: block;
+      margin-top: 17px;
+      color: var(--orange);
+      content: "→";
+      font-size: 18px;
+    }
+    .step-number { color: var(--orange); font: 11px "JetBrains Mono", Menlo, monospace; }
+    .pipeline-step h3 { margin: 20px 0 4px; font-size: 14px; }
+    .pipeline-step p { margin: 0; color: var(--text-mid); font-size: 12px; }
+
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .feature {
+      padding: 24px;
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .feature h3 { margin: 0 0 8px; font-size: 15px; }
+    .feature p { margin: 0; color: var(--text-mid); font-size: 13px; line-height: 1.6; }
+    .feature-mark { margin-bottom: 20px; color: var(--orange); font: 15px "JetBrains Mono", Menlo, monospace; }
+
+    .release-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 26px;
+      align-items: center;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--surface), #171614);
+    }
+    .release-strip h2 { margin: 0 0 7px; font-size: 18px; }
+    .release-strip p { max-width: 670px; margin: 0; color: var(--text-mid); font-size: 13px; }
+    .release-strip .mono { color: var(--green); font-size: 11px; letter-spacing: .04em; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0 48px;
+      border-top: 1px solid var(--border-dim);
+      color: var(--text-dim);
+      font-size: 10px;
+      letter-spacing: .05em;
+    }
+    .footer a:hover { color: var(--text-mid); }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, var(--max-width)); }
+      .site-header { padding-top: 18px; }
+      .header-meta { font-size: 9px; }
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 64px 0 52px; }
+      .release-card { min-height: 300px; }
+      .release-version { margin-top: 34px; font-size: 64px; }
+      .pipeline { grid-template-columns: 1fr; }
+      .pipeline-step { min-height: 0; }
+      .pipeline-step:not(:last-child)::after { margin-top: 12px; content: "↓"; }
+      .features { grid-template-columns: 1fr; }
+      .release-strip { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <img src="assets/metanotes-icon.png" alt="">
+        <span class="wordmark">METANOTES</span>
+      </a>
+      <div class="header-meta">LOW FREQUENCY · v1.0</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Camera metadata / Shot Log</div>
+          <h1>Metadata in.<br>Shot Log out.</h1>
+          <p class="hero-copy">
+            A quiet macOS tool for turning camera metadata into a clean, verified CSV Shot Log.
+            Keep raw values intact, make mappings visible, and export only after the rows pass.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/LowFrequence/Metanotes">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              View on GitHub
+            </a>
+            <a class="button" href="https://github.com/LowFrequence/Metanotes/blob/main/MetaNotesApp/PACKAGING_INTERNAL_WORKFLOW.md">
+              Internal release notes
+            </a>
+          </div>
+          <div class="system-line">macOS 13+ · Apple Silicon · CSV-native · internal team release</div>
+        </div>
+
+        <aside class="release-card" aria-label="MetaNotes version 1.0 release">
+          <img src="assets/metanotes-icon.png" alt="MetaNotes icon">
+          <div class="release-version">v1.0</div>
+          <div class="release-label">INTERNAL RELEASE / ARM64</div>
+          <div class="release-details">
+            <div><strong>INPUT</strong>camera metadata CSV</div>
+            <div><strong>OUTPUT</strong>verified Shot Log CSV</div>
+            <div><strong>SIGNING</strong>ad-hoc / trusted team</div>
+            <div><strong>STATUS</strong><span class="release-status">release candidate</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>The clean path</h2>
+          <span>one visible workflow</span>
+        </div>
+        <div class="pipeline">
+          <div class="pipeline-step"><div class="step-number">01</div><h3>Source</h3><p>Bring in camera metadata CSV files.</p></div>
+          <div class="pipeline-step"><div class="step-number">02</div><h3>Validate</h3><p>Find headers, clip names, and raw conflicts.</p></div>
+          <div class="pipeline-step"><div class="step-number">03</div><h3>Map</h3><p>Connect source columns to the Shot Log.</p></div>
+          <div class="pipeline-step"><div class="step-number">04</div><h3>Verify</h3><p>Confirm row coverage before anything is saved.</p></div>
+          <div class="pipeline-step"><div class="step-number">05</div><h3>Export</h3><p>Write a new CSV without touching the source.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>What stays predictable</h2>
+          <span>built for long projects</span>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-mark">RAW / 01</div>
+            <h3>Raw values stay raw</h3>
+            <p>Metadata is preserved as received. Validation explains conflicts instead of silently normalizing them away.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-mark">MAP / 02</div>
+            <h3>Mappings remain visible</h3>
+            <p>Exact matches and semantic suggestions are shown in the workflow, with manual control when a column is ambiguous.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-mark">SAFE / 03</div>
+            <h3>Verify before export</h3>
+            <p>Generated rows are checked against the prepared source set so missing or extra output cannot pass quietly.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-mark">CSV / 04</div>
+            <h3>One stable format</h3>
+            <p>The current release stays CSV-native: small, inspectable, portable, and easy to maintain across teams.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="release-strip">
+          <div>
+            <div class="mono">RELEASE 1.0 / INTERNAL TEAM</div>
+            <h2>Ready for the next handoff.</h2>
+            <p>
+              MetaNotes 1.0 is packaged for trusted internal use on Apple Silicon.
+              The public site documents the product and source; the signed application remains an internal team artifact.
+            </p>
+          </div>
+          <a class="button" href="https://github.com/LowFrequence/Metanotes/blob/main/README.md">Read the README</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>© 2026 PEACE STUDIO — LOW FREQUENCY</div>
+      <a href="https://github.com/LowFrequence/Metanotes">github.com/LowFrequence/Metanotes</a>
+    </footer>
+  </div>
+</body>
+</html>

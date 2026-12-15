@@ -48,8 +48,8 @@ S8-T03 กำหนด boundary และ metadata source; S8-T04 เป็น t
 - Executable name: `MetaNotesApp`
 - Minimum macOS: `13.0`, ตรงกับ `Package.swift`
 - Working bundle identifier: `com.peacestudio.MetaNotesApp`
-- Current version: `0.1.0` / build `1`
-- Numbers automation usage message อยู่ใน `Info.plist` เพราะ runtime ใช้ Apple Events ผ่าน `/usr/bin/osascript`
+- Current version: `1.0.0` / build `1`
+- ไม่มี Apple Events usage description ใน `Info.plist`; current runtime เป็น CSV-native และไม่ใช้ Numbers automation
 - ยังไม่เปิด App Sandbox และ entitlements จึงเป็น dictionary ว่างในขอบเขตปัจจุบัน
 
 Bundle identifier และ version เป็น metadata ที่รวมศูนย์อยู่ใน `Packaging/Info.plist`; ก่อน signing จริงให้ยืนยันค่าดังกล่าวกับ release identity ใน S8-T05

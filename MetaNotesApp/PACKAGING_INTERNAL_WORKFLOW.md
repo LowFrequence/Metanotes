@@ -22,8 +22,8 @@ Packaging/internal-release.sh
 
 ผลลัพธ์:
 
-- `dist/MetaNotesApp-internal-arm64-v0.1.0.zip`
-- `dist/MetaNotesApp-internal-arm64-v0.1.0.zip.sha256`
+- `dist/MetaNotesApp-internal-arm64-v1.0.0.zip`
+- `dist/MetaNotesApp-internal-arm64-v1.0.0.zip.sha256`
 
 Script จะ build fresh `.app`, ตรวจ architecture, ad-hoc sign executable และ bundle, verify signature, สร้าง archive และเขียน SHA-256 checksum
 
@@ -48,7 +48,7 @@ Script จะ build fresh `.app`, ตรวจ architecture, ad-hoc sign executa
 
 ```sh
 codesign --verify --deep --strict MetaNotesApp.app
-shasum -a 256 MetaNotesApp-internal-arm64-v0.1.0.zip
+shasum -a 256 MetaNotesApp-internal-arm64-v1.0.0.zip
 ```
 
 `codesign` ที่ผ่านใน workflow นี้เป็น ad-hoc local verification เท่านั้น ไม่ใช่หลักฐานของ Developer ID หรือ notarization
