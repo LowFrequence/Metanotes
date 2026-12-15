@@ -1,0 +1,20 @@
+name: Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  swift-test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Swift tests
+        working-directory: MetaNotesApp
+        run: swift test
+      - name: Validate packaging scripts
+        run: |
+          bash -n MetaNotesApp/Packaging/build-app.sh
+          bash -n MetaNotesApp/Packaging/internal-release.sh

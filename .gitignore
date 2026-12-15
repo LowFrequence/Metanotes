@@ -1,0 +1,41 @@
+# Swift Package Manager outputs
+MetaNotesApp/.build/
+MetaNotesApp/dist/
+MetaNotesApp/Packaging/Resources/MetaNotesApp-icon-source.png
+
+# macOS metadata
+.DS_Store
+._*
+
+# Codex/local planning state
+.codex/
+
+# Production and generated data
+Brief/OCF Metadata/
+Brief/For Shot Notes/
+Brief/Shot Log Q*.*
+Brief/Metanotes_Brief1.txt
+Brief/Shot Log Template/*.numbers
+spike/results/
+
+# Design reference images may carry third-party or private material
+Design REF/
+
+# Local credentials and environment files
+.env
+.env.*
+*.p12
+*.pfx
+*.cer
+*.key
+credentials.json
+secrets.json
+
+# Xcode and Swift local state
+DerivedData/
+*.xcuserstate
+
+# Historical design prototypes
+stage*.html
+stage2*.html
+stage9-t04-*.html
