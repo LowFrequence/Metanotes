@@ -1043,7 +1043,7 @@ Blocker: ไม่มี blocker สำหรับ Stage 11
 
 ## Stage 12: Website & v1.0 Release Metadata
 
-Status: Complete — website approved and v1.0 metadata published
+Status: Complete — website approved, v1.0 metadata published, and icon rendering reverified
 Started: 2026-12-15
 
 Goal: สร้าง public product website ของ MetaNotes โดยอิงโครงสร้างเว็บไซต์ ShotFlow และยกระดับ release metadata เป็น v1.0 โดยไม่เปิดเผย internal binary package
@@ -1059,11 +1059,14 @@ Goal: สร้าง public product website ของ MetaNotes โดยอิ
 - [x] ตรวจ HTML/CSS, responsive layout, asset paths และ GitHub Pages deployment workflow
 - [x] Head of Design ตรวจ website visual direction และยืนยัน release page
 - [x] publish Stage 12 commit และ update public repository
+- [x] แก้ published icon asset ที่ถูกตัดเหลือเฉพาะส่วนบน และเพิ่ม cache-busting version ให้ image URLs
 
 Acceptance check: website เปิดได้จาก GitHub Pages, แสดง MetaNotes v1.0 อย่างถูกต้อง, ไม่มี public binary download claim, icon โหลดได้, app metadata/package เป็น 1.0.0, Swift tests และ internal release build ผ่าน
 
 Priority: Must
 
-Acceptance evidence: swift test ผ่าน 71/71, fresh internal package เป็น MetaNotesApp-internal-arm64-v1.0.0.zip, desktop/mobile preview ผ่าน, และ Head of Design ยืนยัน website แล้ว
+Acceptance evidence: swift test ผ่าน 71/71, fresh internal package เป็น MetaNotesApp-internal-arm64-v1.0.0.zip, desktop/mobile preview ผ่าน, Head of Design ยืนยัน website แล้ว, และ live GitHub Pages refresh หลังแก้ไขแสดง icon เต็มทั้ง header กับ release card
 
 Known limitation: GitHub Pages ต้องเปิดใช้ใน repository settings หาก workflow ยังไม่ได้รับสิทธิ์ deploy โดยอัตโนมัติ
+
+Incident note: GitHub Pages เคยเสิร์ฟ `docs/assets/metanotes-icon.png` ที่มีภาพเพียงส่วนบน แม้ asset ใน workspace ถูกต้อง จึงแก้ด้วยการ publish blob ที่ถูกต้องและใช้ `?v=1` เพื่อหลีกเลี่ยง cache เดิม; ไม่ได้เปลี่ยน design หรือ app behavior
